@@ -10,5 +10,14 @@ resource "aws_chimesdkvoice_voice_profile_domain" "chimesdkvoice_voice_profile_d
   server_side_encryption_configuration {
     kms_key_arn = each.value.server_side_encryption_configuration.kms_key_arn
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
